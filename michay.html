@@ -1,0 +1,487 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Anniversary</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;1,400&family=Cormorant+Garamond:ital,wght@0,300;0,400;1,300;1,400&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --v:#7c5cbf;--vl:#a98be0;--vp:#ede6f8;
+  --pk:#e8a0c0;--pkl:#f5cfe0;--pkp:#fdf0f5;
+  --cr:#fff8fc;--td:#3d2255;--tm:#7c5a8e;
+}
+body{font-family:'Cormorant Garamond',serif;background:var(--cr);min-height:100vh;overflow:hidden}
+
+/* PARTICLES */
+#pc{position:fixed;inset:0;pointer-events:none;z-index:0}
+.petal{position:absolute;border-radius:50% 50% 50% 0/60% 60% 40% 40%;opacity:0;animation:fall linear infinite}
+.spark{position:absolute;opacity:0;pointer-events:none;animation:twinkle ease-in-out infinite;font-style:normal}
+.spark::after{content:attr(data-s)}
+@keyframes fall{0%{transform:translateY(-30px) rotate(0deg) translateX(0);opacity:0}5%{opacity:.75}50%{transform:translateY(50vh) rotate(180deg) translateX(20px)}90%{opacity:.4}100%{transform:translateY(110vh) rotate(380deg) translateX(-15px);opacity:0}}
+@keyframes twinkle{0%,100%{opacity:0;transform:scale(.4) rotate(0deg)}40%{opacity:.9;transform:scale(1.1) rotate(20deg)}60%{opacity:.8;transform:scale(.9) rotate(-10deg)}}
+
+/* SCREENS */
+.screen{position:fixed;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;z-index:10;transition:opacity .85s ease,transform .85s ease}
+.screen.hidden{opacity:0;pointer-events:none;transform:scale(.96)}
+
+/* LANDING */
+#landing{background:radial-gradient(ellipse at 50% 35%,#f5e8ff 0%,#fde8f4 55%,#fff2fb 100%);text-align:center}
+.for-name{font-size:13px;letter-spacing:.38em;text-transform:uppercase;color:var(--pk);margin-bottom:8px;opacity:0;animation:fadeUp .9s ease .3s forwards}
+.to-name{font-family:'Playfair Display',serif;font-size:clamp(18px,4vw,26px);color:var(--vl);margin-bottom:20px;opacity:0;animation:fadeUp .9s ease .5s forwards;font-style:italic}
+.landing-title{font-family:'Playfair Display',serif;font-size:clamp(50px,9vw,88px);font-weight:400;color:var(--td);line-height:1.1;opacity:0;animation:fadeUp 1s ease .7s forwards}
+.landing-title em{font-style:italic;color:var(--v)}
+.landing-sub{font-size:19px;font-weight:300;color:var(--tm);margin-top:14px;letter-spacing:.04em;opacity:0;animation:fadeUp 1s ease 1s forwards}
+.divider{width:60px;height:1px;background:linear-gradient(90deg,transparent,var(--pk),transparent);margin:28px auto;opacity:0;animation:fadeIn 1s ease 1.2s forwards}
+.landing-btn{font-family:'Cormorant Garamond',serif;font-size:15px;letter-spacing:.2em;text-transform:uppercase;color:var(--cr);background:var(--v);border:none;padding:16px 44px;border-radius:40px;cursor:pointer;transition:transform .2s,box-shadow .2s;opacity:0;animation:fadeUp 1s ease 1.4s forwards}
+.landing-btn:hover{transform:translateY(-2px);box-shadow:0 8px 28px rgba(124,92,191,.33)}
+.landing-btn:active{transform:scale(.97)}
+.orb{position:absolute;border-radius:50%;pointer-events:none;animation:drift ease-in-out infinite alternate}
+@keyframes drift{from{transform:translate(0,0) scale(1)}to{transform:translate(15px,20px) scale(1.06)}}
+
+/* CODE SCREEN */
+#code-screen{background:radial-gradient(ellipse at 50% 60%,#f0e8ff 0%,#fce8f5 60%,#fff4fb 100%);text-align:center}
+.code-title{font-family:'Playfair Display',serif;font-size:clamp(26px,4.5vw,44px);font-weight:400;color:var(--td);margin-bottom:8px}
+.code-hint{font-size:17px;color:var(--tm);font-weight:300;margin-bottom:36px;letter-spacing:.02em}
+.code-dots{display:flex;gap:16px;justify-content:center;margin-bottom:6px}
+.dot-box{width:62px;height:70px;border-radius:14px;background:white;border:1.5px solid var(--pkl);display:flex;align-items:center;justify-content:center;font-family:'Playfair Display',serif;font-size:32px;color:var(--v);transition:border-color .2s,transform .15s,box-shadow .2s;position:relative;overflow:hidden}
+.dot-box::after{content:'';position:absolute;inset:0;background:linear-gradient(135deg,rgba(255,255,255,.55) 0%,transparent 60%);pointer-events:none}
+.dot-box.active{border-color:var(--vl);transform:scale(1.07);box-shadow:0 4px 20px rgba(124,92,191,.18)}
+.numpad{display:grid;grid-template-columns:repeat(3,70px);grid-template-rows:repeat(4,62px);gap:11px;margin-top:28px;justify-content:center}
+.num-btn{width:70px;height:62px;border-radius:14px;border:1.5px solid var(--pkl);background:white;font-family:'Playfair Display',serif;font-size:23px;color:var(--td);cursor:pointer;transition:background .15s,transform .1s,border-color .15s;display:flex;align-items:center;justify-content:center}
+.num-btn:hover{background:var(--vp);border-color:var(--vl)}
+.num-btn:active{transform:scale(.91);background:var(--vp)}
+.num-btn.del{font-size:17px;color:var(--tm)}
+.code-error{font-size:13.5px;color:#c0587a;letter-spacing:.04em;height:18px;margin-top:8px;transition:opacity .3s;opacity:0}
+.code-error.show{opacity:1}
+.shake{animation:shake .42s ease}
+@keyframes shake{0%,100%{transform:translateX(0)}20%{transform:translateX(-8px)}40%{transform:translateX(8px)}60%{transform:translateX(-5px)}80%{transform:translateX(5px)}}
+
+/* MESSAGE SCREEN */
+#message-screen{background:radial-gradient(ellipse at 40% 50%,#efe5ff 0%,#fce8f4 55%,#fff4fb 100%);padding:32px 20px 40px;text-align:center;overflow-y:auto;justify-content:flex-start;padding-top:44px}
+.msg-eyebrow{font-size:12px;letter-spacing:.35em;text-transform:uppercase;color:var(--pk);margin-bottom:10px;opacity:0;transition:opacity .8s ease .3s}
+.msg-title{font-family:'Playfair Display',serif;font-size:clamp(28px,5vw,52px);font-weight:400;color:var(--td);line-height:1.15;opacity:0;transition:opacity .8s ease .55s}
+.msg-title em{font-style:italic;color:var(--v)}
+
+/* BOUQUET PHOTO */
+.bouquet-frame-wrap{display:flex;justify-content:center;margin:20px auto 0;opacity:0;transition:opacity .8s ease .8s;position:relative;width:220px;height:220px}
+.bouquet-svg{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:2}
+.photo-frame{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);width:110px;height:110px;border-radius:50%;background:white;background-size:cover;background-position:center;cursor:pointer;display:flex;align-items:center;justify-content:center;overflow:hidden;z-index:3;box-shadow:0 4px 24px rgba(232,160,192,.35);border:3px solid var(--pkl);transition:transform .2s,border-color .2s}
+.photo-frame:hover{transform:translate(-50%,-50%) scale(1.04);border-color:var(--vl)}
+.photo-placeholder{text-align:center;color:var(--tm);font-size:12px;line-height:1.5;pointer-events:none;transition:opacity .3s}
+.photo-placeholder .plus{font-size:22px;display:block;color:var(--pk);margin-bottom:2px}
+
+/* MESSAGE CARD */
+.msg-card{background:rgba(255,255,255,.78);backdrop-filter:blur(8px);border:1px solid rgba(232,160,192,.35);border-radius:22px;padding:30px 34px;max-width:540px;margin:18px auto 0;opacity:0;transform:translateY(18px);transition:opacity .9s ease 1s,transform .9s ease 1s;position:relative}
+.msg-card::before{content:'\201C';font-family:'Playfair Display',serif;font-size:90px;color:var(--pkl);position:absolute;top:-14px;left:18px;line-height:1;pointer-events:none}
+.msg-text{font-size:clamp(15px,2.3vw,19px);font-weight:300;color:var(--tm);line-height:1.85;font-style:italic;white-space:pre-line}
+.msg-sign{margin-top:18px;font-family:'Playfair Display',serif;font-size:16px;color:var(--v)}
+
+/* COUNTDOWN */
+.countdown-wrap{max-width:540px;margin:20px auto 0;opacity:0;transition:opacity .8s ease 1.4s}
+.countdown-label{font-size:12px;letter-spacing:.3em;text-transform:uppercase;color:var(--pk);margin-bottom:12px}
+.countdown-units{display:flex;gap:10px;justify-content:center}
+.cd-unit{flex:1;max-width:90px;background:rgba(255,255,255,.7);border:1px solid rgba(232,160,192,.3);border-radius:14px;padding:12px 8px 10px;text-align:center}
+.cd-num{font-family:'Playfair Display',serif;font-size:clamp(22px,4vw,32px);color:var(--td);line-height:1;display:block}
+.cd-lbl{font-size:10px;letter-spacing:.15em;text-transform:uppercase;color:var(--tm);margin-top:4px;display:block}
+.anniversary-today{font-family:'Playfair Display',serif;font-size:22px;color:var(--v);font-style:italic;display:none}
+
+/* HEARTS */
+.msg-hearts{display:flex;justify-content:center;gap:10px;margin-top:20px;opacity:0;transition:opacity .8s ease 1.8s}
+.msg-heart{width:13px;height:13px;background:var(--pk);border-radius:50%;transform:scale(0)}
+.msg-hearts.visible .msg-heart{animation:popHeart .5s cubic-bezier(.34,1.56,.64,1) forwards}
+.msg-hearts.visible .msg-heart:nth-child(1){animation-delay:1.9s}
+.msg-hearts.visible .msg-heart:nth-child(2){animation-delay:2.1s}
+.msg-hearts.visible .msg-heart:nth-child(3){animation-delay:2.3s;background:var(--vl)}
+.msg-hearts.visible .msg-heart:nth-child(4){animation-delay:2.5s}
+.msg-hearts.visible .msg-heart:nth-child(5){animation-delay:2.7s}
+@keyframes popHeart{from{transform:scale(0)}to{transform:scale(1)}}
+
+.reveal{opacity:1!important;transform:translateY(0)!important}
+@keyframes fadeUp{from{opacity:0;transform:translateY(22px)}to{opacity:1;transform:translateY(0)}}
+@keyframes fadeIn{from{opacity:0}to{opacity:1}}
+
+/* CONFETTI */
+.confetti-piece{position:fixed;pointer-events:none;z-index:9999;animation:confettiFall ease-in forwards}
+@keyframes confettiFall{0%{transform:translateY(0) rotate(0);opacity:1}100%{transform:translateY(100vh) rotate(720deg);opacity:0}}
+
+#message-screen::-webkit-scrollbar{width:4px}
+#message-screen::-webkit-scrollbar-track{background:transparent}
+#message-screen::-webkit-scrollbar-thumb{background:var(--pkl);border-radius:4px}
+
+/* bouquet petal sway */
+@keyframes sway{0%,100%{transform-origin:center bottom;transform:rotate(-3deg)}50%{transform:rotate(3deg)}}
+.sway1{animation:sway 3.5s ease-in-out infinite}
+.sway2{animation:sway 4.2s ease-in-out infinite .8s}
+.sway3{animation:sway 3s ease-in-out infinite 0.4s}
+</style>
+</head>
+<body>
+
+<div id="pc"></div>
+
+<!-- LANDING -->
+<div class="screen" id="landing">
+  <div class="orb" style="width:300px;height:300px;background:rgba(232,160,192,.12);top:-60px;right:-80px;animation-duration:7s"></div>
+  <div class="orb" style="width:240px;height:240px;background:rgba(169,139,224,.1);bottom:-50px;left:-70px;animation-duration:9s;animation-delay:-3s"></div>
+  <p class="for-name">&#10022; A gift for</p>
+  <p class="to-name" id="landing-to-name">—</p>
+  <h1 class="landing-title">Happy<br><em>Anniversary</em></h1>
+  <p class="landing-sub">Something beautiful was made just for you.</p>
+  <div class="divider"></div>
+  <button class="landing-btn" onclick="goToCode()">Open your gift &#8594;</button>
+</div>
+
+<!-- CODE SCREEN -->
+<div class="screen hidden" id="code-screen">
+  <h2 class="code-title">Enter the secret code</h2>
+  <p class="code-hint">Only you know this &#10022;</p>
+  <div class="code-dots" id="code-dots">
+    <div class="dot-box" id="d0"></div>
+    <div class="dot-box" id="d1"></div>
+    <div class="dot-box" id="d2"></div>
+    <div class="dot-box" id="d3"></div>
+  </div>
+  <p class="code-error" id="code-error">Hmm, that&#8217;s not quite right &#8212; try again &#127800;</p>
+  <div class="numpad">
+    <button class="num-btn" onclick="addDigit('1')">1</button>
+    <button class="num-btn" onclick="addDigit('2')">2</button>
+    <button class="num-btn" onclick="addDigit('3')">3</button>
+    <button class="num-btn" onclick="addDigit('4')">4</button>
+    <button class="num-btn" onclick="addDigit('5')">5</button>
+    <button class="num-btn" onclick="addDigit('6')">6</button>
+    <button class="num-btn" onclick="addDigit('7')">7</button>
+    <button class="num-btn" onclick="addDigit('8')">8</button>
+    <button class="num-btn" onclick="addDigit('9')">9</button>
+    <button class="num-btn del" onclick="clearCode()">&#10005;</button>
+    <button class="num-btn" onclick="addDigit('0')">0</button>
+    <button class="num-btn del" onclick="deleteDigit()">&#9003;</button>
+  </div>
+</div>
+
+<!-- MESSAGE SCREEN -->
+<div class="screen hidden" id="message-screen">
+  <p class="msg-eyebrow" id="msg-eyebrow">You made it &#10022;</p>
+  <h1 class="msg-title" id="msg-title">To <em id="msg-to-name">you</em>,<br>with all my love</h1>
+
+  <!-- BOUQUET PHOTO FRAME -->
+  <div class="bouquet-frame-wrap" id="photo-wrap">
+
+    <!-- SVG Bouquet wreath around photo -->
+    <svg class="bouquet-svg" viewBox="0 0 220 220" xmlns="http://www.w3.org/2000/svg">
+      <defs>
+        <radialGradient id="rose1" cx="50%" cy="50%" r="50%">
+          <stop offset="0%" stop-color="#f5c8d8"/>
+          <stop offset="100%" stop-color="#e8a0c0"/>
+        </radialGradient>
+        <radialGradient id="rose2" cx="50%" cy="50%" r="50%">
+          <stop offset="0%" stop-color="#d4b0ee"/>
+          <stop offset="100%" stop-color="#a98be0"/>
+        </radialGradient>
+        <radialGradient id="rose3" cx="50%" cy="50%" r="50%">
+          <stop offset="0%" stop-color="#f0c0d5"/>
+          <stop offset="100%" stop-color="#de8ab0"/>
+        </radialGradient>
+      </defs>
+
+      <!-- ---- LEAVES ---- -->
+      <!-- bottom-left leaf cluster -->
+      <ellipse cx="62" cy="168" rx="18" ry="9" fill="#a8c89a" opacity=".85" transform="rotate(-40 62 168)"/>
+      <ellipse cx="52" cy="175" rx="15" ry="7" fill="#8db882" opacity=".75" transform="rotate(-60 52 175)"/>
+      <!-- bottom-right leaf cluster -->
+      <ellipse cx="158" cy="168" rx="18" ry="9" fill="#a8c89a" opacity=".85" transform="rotate(40 158 168)"/>
+      <ellipse cx="168" cy="175" rx="15" ry="7" fill="#8db882" opacity=".75" transform="rotate(60 168 175)"/>
+      <!-- top-left leaf -->
+      <ellipse cx="65" cy="58" rx="14" ry="7" fill="#a8c89a" opacity=".8" transform="rotate(-55 65 58)"/>
+      <!-- top-right leaf -->
+      <ellipse cx="155" cy="58" rx="14" ry="7" fill="#a8c89a" opacity=".8" transform="rotate(55 155 58)"/>
+      <!-- left leaf -->
+      <ellipse cx="28" cy="110" rx="16" ry="7" fill="#b0d0a8" opacity=".75" transform="rotate(-10 28 110)"/>
+      <!-- right leaf -->
+      <ellipse cx="192" cy="110" rx="16" ry="7" fill="#b0d0a8" opacity=".75" transform="rotate(10 192 110)"/>
+
+      <!-- ---- SMALL FILLER BLOOMS ---- -->
+      <!-- tiny 5-petal flowers scattered -->
+      <!-- top center small white -->
+      <g transform="translate(110,18)" class="sway2">
+        <circle cx="0" cy="-5" r="4" fill="#fff0f5" opacity=".9"/>
+        <circle cx="4.8" cy="1.5" r="4" fill="#fff0f5" opacity=".9"/>
+        <circle cx="3" cy="7.5" r="4" fill="#fff0f5" opacity=".9"/>
+        <circle cx="-3" cy="7.5" r="4" fill="#fff0f5" opacity=".9"/>
+        <circle cx="-4.8" cy="1.5" r="4" fill="#fff0f5" opacity=".9"/>
+        <circle cx="0" cy="3" r="3.5" fill="#f5e000" opacity=".7"/>
+      </g>
+      <!-- left small pink -->
+      <g transform="translate(22,80)" class="sway3">
+        <circle cx="0" cy="-4.5" r="3.5" fill="#f5cfe0" opacity=".9"/>
+        <circle cx="4.3" cy="1.4" r="3.5" fill="#f5cfe0" opacity=".9"/>
+        <circle cx="2.6" cy="6.8" r="3.5" fill="#f5cfe0" opacity=".9"/>
+        <circle cx="-2.6" cy="6.8" r="3.5" fill="#f5cfe0" opacity=".9"/>
+        <circle cx="-4.3" cy="1.4" r="3.5" fill="#f5cfe0" opacity=".9"/>
+        <circle cx="0" cy="3" r="3" fill="#f0c060" opacity=".65"/>
+      </g>
+      <!-- right small lavender -->
+      <g transform="translate(198,80)" class="sway1">
+        <circle cx="0" cy="-4.5" r="3.5" fill="#e0d0f5" opacity=".9"/>
+        <circle cx="4.3" cy="1.4" r="3.5" fill="#e0d0f5" opacity=".9"/>
+        <circle cx="2.6" cy="6.8" r="3.5" fill="#e0d0f5" opacity=".9"/>
+        <circle cx="-2.6" cy="6.8" r="3.5" fill="#e0d0f5" opacity=".9"/>
+        <circle cx="-4.3" cy="1.4" r="3.5" fill="#e0d0f5" opacity=".9"/>
+        <circle cx="0" cy="3" r="3" fill="#f0c060" opacity=".65"/>
+      </g>
+      <!-- bottom center small white -->
+      <g transform="translate(110,202)" class="sway1">
+        <circle cx="0" cy="-4" r="3.5" fill="#fde8f2" opacity=".9"/>
+        <circle cx="3.8" cy="1.2" r="3.5" fill="#fde8f2" opacity=".9"/>
+        <circle cx="2.4" cy="6.2" r="3.5" fill="#fde8f2" opacity=".9"/>
+        <circle cx="-2.4" cy="6.2" r="3.5" fill="#fde8f2" opacity=".9"/>
+        <circle cx="-3.8" cy="1.2" r="3.5" fill="#fde8f2" opacity=".9"/>
+        <circle cx="0" cy="2.5" r="3" fill="#f5dd60" opacity=".65"/>
+      </g>
+
+      <!-- ---- ROSES ---- -->
+      <!-- Rose bottom-left (pink) -->
+      <g transform="translate(60,170)" class="sway3">
+        <ellipse cx="0" cy="0" rx="12" ry="10" fill="url(#rose3)" opacity=".95"/>
+        <ellipse cx="-4" cy="-3" rx="9" ry="7" fill="#eda8c0" opacity=".9"/>
+        <ellipse cx="3" cy="-5" rx="7" ry="5.5" fill="#f5c0d2" opacity=".88"/>
+        <ellipse cx="-1" cy="-7" rx="5" ry="4" fill="#fad0e0" opacity=".85"/>
+        <ellipse cx="2" cy="-9" rx="3.5" ry="3" fill="#fde0ea" opacity=".8"/>
+      </g>
+      <!-- Rose bottom-right (violet) -->
+      <g transform="translate(160,170)" class="sway1">
+        <ellipse cx="0" cy="0" rx="12" ry="10" fill="url(#rose2)" opacity=".95"/>
+        <ellipse cx="4" cy="-3" rx="9" ry="7" fill="#b898e8" opacity=".9"/>
+        <ellipse cx="-3" cy="-5" rx="7" ry="5.5" fill="#c8a8ee" opacity=".88"/>
+        <ellipse cx="1" cy="-7" rx="5" ry="4" fill="#dcc0f5" opacity=".85"/>
+        <ellipse cx="-2" cy="-9" rx="3.5" ry="3" fill="#eed4ff" opacity=".8"/>
+      </g>
+      <!-- Rose top-left (pink) -->
+      <g transform="translate(55,52)" class="sway2">
+        <ellipse cx="0" cy="0" rx="11" ry="9" fill="url(#rose1)" opacity=".95"/>
+        <ellipse cx="-3" cy="-3" rx="8" ry="6.5" fill="#f0b0c8" opacity=".9"/>
+        <ellipse cx="2.5" cy="-5" rx="6.5" ry="5" fill="#f8c8d8" opacity=".88"/>
+        <ellipse cx="-1" cy="-7" rx="4.5" ry="3.5" fill="#fad8e5" opacity=".85"/>
+        <ellipse cx="1.5" cy="-8.5" rx="3" ry="2.5" fill="#fde8ef" opacity=".8"/>
+      </g>
+      <!-- Rose top-right (violet) -->
+      <g transform="translate(165,52)" class="sway3">
+        <ellipse cx="0" cy="0" rx="11" ry="9" fill="url(#rose2)" opacity=".95"/>
+        <ellipse cx="3" cy="-3" rx="8" ry="6.5" fill="#b898e8" opacity=".9"/>
+        <ellipse cx="-2" cy="-5" rx="6.5" ry="5" fill="#c8b0f0" opacity=".88"/>
+        <ellipse cx="1" cy="-7" rx="4.5" ry="3.5" fill="#dcc8f8" opacity=".85"/>
+        <ellipse cx="-1" cy="-8.5" rx="3" ry="2.5" fill="#eedcff" opacity=".8"/>
+      </g>
+      <!-- Rose left (pink large) -->
+      <g transform="translate(20,115)" class="sway1">
+        <ellipse cx="0" cy="0" rx="13" ry="11" fill="url(#rose1)" opacity=".95"/>
+        <ellipse cx="-4" cy="-4" rx="10" ry="8" fill="#f0b0c8" opacity=".9"/>
+        <ellipse cx="3" cy="-6" rx="7.5" ry="6" fill="#f8c8d8" opacity=".88"/>
+        <ellipse cx="-1" cy="-8" rx="5.5" ry="4.5" fill="#fad8e5" opacity=".85"/>
+        <ellipse cx="2" cy="-10" rx="4" ry="3" fill="#fde8ef" opacity=".8"/>
+      </g>
+      <!-- Rose right (violet large) -->
+      <g transform="translate(200,115)" class="sway2">
+        <ellipse cx="0" cy="0" rx="13" ry="11" fill="url(#rose2)" opacity=".95"/>
+        <ellipse cx="4" cy="-4" rx="10" ry="8" fill="#b898e8" opacity=".9"/>
+        <ellipse cx="-3" cy="-6" rx="7.5" ry="6" fill="#c8b0f0" opacity=".88"/>
+        <ellipse cx="1" cy="-8" rx="5.5" ry="4.5" fill="#dcc8f8" opacity=".85"/>
+        <ellipse cx="-2" cy="-10" rx="4" ry="3" fill="#eedcff" opacity=".8"/>
+      </g>
+
+      <!-- ---- BABY'S BREATH dots ---- -->
+      <g opacity=".7">
+        <circle cx="38" cy="145" r="2.5" fill="white"/><circle cx="46" cy="137" r="2" fill="white"/>
+        <circle cx="30" cy="135" r="2" fill="#fde8f2"/><circle cx="42" cy="150" r="2" fill="white"/>
+        <circle cx="35" cy="155" r="2.5" fill="white"/>
+        <circle cx="182" cy="145" r="2.5" fill="white"/><circle cx="174" cy="137" r="2" fill="white"/>
+        <circle cx="190" cy="135" r="2" fill="#fde8f2"/><circle cx="178" cy="150" r="2" fill="white"/>
+        <circle cx="185" cy="155" r="2.5" fill="white"/>
+        <circle cx="90" cy="14" r="2" fill="white"/><circle cx="100" cy="10" r="2.5" fill="#fde8f2"/>
+        <circle cx="120" cy="10" r="2.5" fill="white"/><circle cx="130" cy="14" r="2" fill="#fde8f2"/>
+        <circle cx="80" cy="190" r="2" fill="white"/><circle cx="95" cy="196" r="2.5" fill="#fde8f2"/>
+        <circle cx="125" cy="196" r="2.5" fill="white"/><circle cx="140" cy="190" r="2" fill="#fde8f2"/>
+      </g>
+
+      <!-- ---- RIBBON at bottom ---- -->
+      <path d="M85,210 Q110,200 135,210" stroke="#e8a0c0" stroke-width="1.5" fill="none" opacity=".6"/>
+      <path d="M90,213 Q110,204 130,213" stroke="#a98be0" stroke-width="1" fill="none" opacity=".5"/>
+    </svg>
+
+    <!-- clickable photo frame in center -->
+    <div class="photo-frame" id="photo-frame" onclick="document.getElementById('photo-input').click()" title="Tap to add a photo">
+      <div class="photo-placeholder" id="photo-placeholder">
+        <span class="plus">&#10022;</span>
+        <span>Add photo</span>
+      </div>
+    </div>
+  </div>
+  <input type="file" id="photo-input" accept="image/*" style="display:none" onchange="loadPhoto(this)">
+
+  <!-- message card -->
+  <div class="msg-card" id="msg-card">
+    <p class="msg-text" id="msg-text"></p>
+    <p class="msg-sign" id="msg-sign"></p>
+  </div>
+
+  <!-- countdown -->
+  <div class="countdown-wrap" id="countdown-wrap">
+    <p class="countdown-label" id="cd-label">Next anniversary in</p>
+    <div class="countdown-units" id="cd-units">
+      <div class="cd-unit"><span class="cd-num" id="cd-d">00</span><span class="cd-lbl">days</span></div>
+      <div class="cd-unit"><span class="cd-num" id="cd-h">00</span><span class="cd-lbl">hours</span></div>
+      <div class="cd-unit"><span class="cd-num" id="cd-m">00</span><span class="cd-lbl">mins</span></div>
+      <div class="cd-unit"><span class="cd-num" id="cd-s">00</span><span class="cd-lbl">secs</span></div>
+    </div>
+    <p class="anniversary-today" id="anniversary-today">&#127881; Happy Anniversary! &#127881;</p>
+  </div>
+
+  <!-- hearts -->
+  <div class="msg-hearts" id="msg-hearts">
+    <div class="msg-heart"></div>
+    <div class="msg-heart"></div>
+    <div class="msg-heart" style="background:var(--vl)"></div>
+    <div class="msg-heart"></div>
+    <div class="msg-heart"></div>
+  </div>
+</div>
+
+<script>
+/* ===============================================
+   CUSTOMIZE YOUR ANNIVERSARY PAGE
+   =============================================== */
+const CONFIG = {
+  to:      "My Love",           /* recipient name                   */
+  from:    "Forever Yours",     /* your sign-off                    */
+  date:    "2026-01-01",        /* anniversary date  YYYY-MM-DD     */
+  code:    "1234",              /* secret unlock code               */
+  message: "Every moment with you feels like the beginning of something beautiful.\nThank you for your laughter, your kindness, and the quiet ways you make every ordinary day feel like something worth remembering.\nHere's to another year — and all the years after that."
+};
+/* =============================================== */
+
+/* apply config */
+document.getElementById('landing-to-name').textContent = CONFIG.to;
+document.getElementById('msg-to-name').textContent     = CONFIG.to;
+document.getElementById('msg-text').textContent        = CONFIG.message;
+document.getElementById('msg-sign').textContent        = '\u2014 ' + CONFIG.from + ' \u2665';
+
+/* PARTICLES */
+const pc = document.getElementById('pc');
+const pColors = ['#e8a0c0','#d4a8e8','#f5cfe0','#c9aaee','#f0c5d8','#bda0e0','#f8d7e8'];
+const sSyms   = ['\u2726','\u2727','\u2726','\u22c6','\u2727'];
+const sColors = ['#a98be0','#e8a0c0','#c9aaee','#f5cfe0','#7c5cbf'];
+for(let i=0;i<24;i++){
+  const p=document.createElement('div'); p.className='petal';
+  const sz=8+Math.random()*10;
+  p.style.cssText=`left:${Math.random()*100}%;top:${-Math.random()*15}%;background:${pColors[i%pColors.length]};width:${sz}px;height:${sz*1.5}px;animation-duration:${6+Math.random()*7}s;animation-delay:${-Math.random()*10}s;transform:rotate(${Math.random()*360}deg);opacity:0;`;
+  pc.appendChild(p);
+}
+for(let i=0;i<32;i++){
+  const s=document.createElement('span'); s.className='spark';
+  s.setAttribute('data-s',sSyms[i%sSyms.length]);
+  const sz=10+Math.random()*14;
+  s.style.cssText=`left:${Math.random()*100}%;top:${Math.random()*100}%;color:${sColors[i%sColors.length]};font-size:${sz}px;animation-duration:${2.5+Math.random()*3.5}s;animation-delay:${-Math.random()*5}s;opacity:0;`;
+  pc.appendChild(s);
+}
+
+/* SCREEN NAV */
+function goToCode(){
+  document.getElementById('landing').classList.add('hidden');
+  setTimeout(()=>document.getElementById('code-screen').classList.remove('hidden'),180);
+}
+
+/* CODE */
+let entered='';
+function renderDots(){
+  for(let i=0;i<4;i++){
+    const b=document.getElementById('d'+i);
+    b.textContent=entered[i]?'\u2022':'';
+    b.classList.toggle('active',i<entered.length);
+  }
+}
+function addDigit(d){if(entered.length>=4)return;entered+=d;renderDots();if(entered.length===4)checkCode();}
+function deleteDigit(){entered=entered.slice(0,-1);renderDots();hideError();}
+function clearCode(){entered='';renderDots();hideError();}
+function hideError(){document.getElementById('code-error').classList.remove('show');}
+function checkCode(){
+  if(entered===CONFIG.code){
+    launchConfetti();
+    setTimeout(()=>{
+      document.getElementById('code-screen').classList.add('hidden');
+      const ms=document.getElementById('message-screen');
+      ms.classList.remove('hidden');
+      setTimeout(()=>{
+        document.getElementById('msg-eyebrow').classList.add('reveal');
+        document.getElementById('msg-title').classList.add('reveal');
+        document.getElementById('photo-wrap').classList.add('reveal');
+        document.getElementById('msg-card').classList.add('reveal');
+        document.getElementById('countdown-wrap').classList.add('reveal');
+        const h=document.getElementById('msg-hearts');
+        h.classList.add('reveal','visible');
+      },100);
+      startCountdown();
+    },550);
+  } else {
+    const de=document.getElementById('code-dots');
+    de.classList.add('shake');
+    document.getElementById('code-error').classList.add('show');
+    setTimeout(()=>{de.classList.remove('shake');entered='';renderDots();},440);
+  }
+}
+
+/* PHOTO */
+function loadPhoto(input){
+  const file=input.files[0]; if(!file)return;
+  const r=new FileReader();
+  r.onload=e=>{
+    const fr=document.getElementById('photo-frame');
+    fr.style.backgroundImage=`url(${e.target.result})`;
+    document.getElementById('photo-placeholder').style.opacity='0';
+  };
+  r.readAsDataURL(file);
+}
+
+/* COUNTDOWN */
+function getNext(){
+  const now=new Date(); const pts=CONFIG.date.split('-');
+  let nxt=new Date(now.getFullYear(),parseInt(pts[1])-1,parseInt(pts[2]));
+  if(nxt-now<0)nxt=new Date(now.getFullYear()+1,parseInt(pts[1])-1,parseInt(pts[2]));
+  return nxt;
+}
+function pad(n){return String(n).padStart(2,'0');}
+function startCountdown(){
+  function tick(){
+    const diff=getNext()-new Date();
+    if(diff<=0){
+      document.getElementById('cd-units').style.display='none';
+      document.getElementById('cd-label').style.display='none';
+      document.getElementById('anniversary-today').style.display='block';
+      return;
+    }
+    document.getElementById('cd-d').textContent=pad(Math.floor(diff/86400000));
+    document.getElementById('cd-h').textContent=pad(Math.floor((diff%86400000)/3600000));
+    document.getElementById('cd-m').textContent=pad(Math.floor((diff%3600000)/60000));
+    document.getElementById('cd-s').textContent=pad(Math.floor((diff%60000)/1000));
+    setTimeout(tick,1000);
+  }
+  tick();
+}
+
+/* CONFETTI */
+function launchConfetti(){
+  const cols=['#e8a0c0','#a98be0','#f5cfe0','#7c5cbf','#f0b8d4','#c49be8','#fff'];
+  for(let i=0;i<90;i++){
+    const c=document.createElement('div'); c.className='confetti-piece';
+    const isHeart=Math.random()>.65;
+    c.style.cssText=`left:${15+Math.random()*70}%;top:${5+Math.random()*35}%;background:${isHeart?'none':cols[Math.floor(Math.random()*cols.length)]};color:${cols[Math.floor(Math.random()*cols.length)]};font-size:${isHeart?14+Math.random()*10:0}px;width:${isHeart?'auto':6+Math.random()*8+'px'};height:${isHeart?'auto':6+Math.random()*8+'px'};border-radius:${Math.random()>.5?'50%':'3px'};animation-delay:${Math.random()*.4}s;animation-duration:${1.3+Math.random()*.9}s;`;
+    if(isHeart)c.textContent='\u2665';
+    document.body.appendChild(c);
+    setTimeout(()=>c.remove(),2600);
+  }
+}
+
+renderDots();
+</script>
+</body>
+</html>
